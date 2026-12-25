@@ -56,26 +56,31 @@ article h3{font-size:23px}
 .price{font-weight:600;font-size:20px}
 .buy{background:var(--red);color:#fff;border:0;border-radius:30px;padding:12px 22px;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
 .note{font-size:14px;color:var(--green);font-weight:600;min-height:1.6em}
+.opts{display:flex;gap:8px}
+.opt{flex:1;border:2px solid #d9d2c2;background:#fff;color:var(--ink);border-radius:30px;padding:9px 8px;font:600 14px Inter,sans-serif;cursor:pointer}
+.opt.on{border-color:var(--green);background:var(--green);color:#fff}
+.pnote{font-size:14px;font-weight:600;color:var(--red);min-height:1.4em;visibility:hidden}
+.pnote.show{visibility:visible}
 </style>
 <main class="wrap" id="shop">
 <h2>The collection</h2>
-<p style="margin:-12px 0 28px;padding:14px 18px;border-left:5px solid var(--green);background:var(--card)"><strong>Want it in your hands?</strong> Digital art can be printed and posted to you. The notebook can be posted too. Postage is paid by the buyer, in addition to the listed price.<br><strong>To buy:</strong> tap "Click to buy" to message us on WhatsApp, or send a message to <a href="https://wa.me/94720848064" target="_blank" rel="noopener" style="color:var(--green);font-weight:600">+94 72 084 8064</a>.</p>
+<p style="margin:-12px 0 28px;padding:14px 18px;border-left:5px solid var(--green);background:var(--card)"><strong>Digital or print?</strong> Each painting comes two ways. <strong>Digital</strong> is the artwork as a file. <strong>Print</strong> is printed and posted to you. <br><strong>Postage:</strong> the cost is not included in the price. It depends on where you live, so ask us on WhatsApp for the exact amount.<br><strong>To buy:</strong> tap "Click to buy" to message us on WhatsApp, or send a message to <a href="https://wa.me/94720848064" target="_blank" rel="noopener" style="color:var(--green);font-weight:600">+94 72 084 8064</a>.</p>
 <div class="grid">
 <article><img src="images/art0-wm.webp" alt="Painting of a woman in a keffiyeh with a tree growing from her heart, holding a key"><div>
 <h3>Rooted Heart</h3><p>A tree grows from the heart, a key rests close. Belonging that cannot be uprooted.</p>
-<div class="row"><span class="price">$10.99</span><button class="buy" data-id="roots">Buy this art</button></div></div></article>
+<span class="opts" role="group" aria-label="Choose a version"><button type="button" class="opt on" data-v="Digital" data-p="7.99">Digital $7.99</button><button type="button" class="opt" data-v="Print" data-p="15.99">Print $15.99</button></span><p class="pnote">Postage cost not included.</p><div class="row"><span class="price">$7.99</span><button class="buy" data-id="roots">Click to buy</button></div></div></article>
 <article><img src="images/art1-wm.webp" alt="Painting of a woman holding a key, sheltering a family and a golden dome"><div>
 <h3>Keeper of the Key</h3><p>Under falling bombs, she holds the key and shelters family, faith and home.</p>
-<div class="row"><span class="price">$10.99</span><button class="buy" data-id="key">Buy this art</button></div></div></article>
+<span class="opts" role="group" aria-label="Choose a version"><button type="button" class="opt on" data-v="Digital" data-p="7.99">Digital $7.99</button><button type="button" class="opt" data-v="Print" data-p="15.99">Print $15.99</button></span><p class="pnote">Postage cost not included.</p><div class="row"><span class="price">$7.99</span><button class="buy" data-id="key">Click to buy</button></div></div></article>
 <article><img src="images/art2-wm.webp" alt="Cover of the 2027 Palestine Calendar"><div>
 <h3>Palestine Calendar 2027</h3><p>Twelve months of memory, resistance and everyday life, with quotes from writers.</p>
-<div class="row"><span class="price">$10.00</span><button class="buy" data-id="calendar">Buy calendar</button></div></div></article>
+<div class="row"><span class="price">$10.00</span><button class="buy" data-id="calendar">Click to buy</button></div></div></article>
 <article><img src="images/art3-wm.webp" alt="Painting of red poppies on orange with the words Palestine 1948"><div>
 <h3>Palestine 1948</h3><p>Red poppies rise beneath raised lettering, remembering 1948.</p>
-<div class="row"><span class="price">$10.99</span><button class="buy" data-id="y1948">Buy this art</button></div></div></article>
+<span class="opts" role="group" aria-label="Choose a version"><button type="button" class="opt on" data-v="Digital" data-p="7.99">Digital $7.99</button><button type="button" class="opt" data-v="Print" data-p="15.99">Print $15.99</button></span><p class="pnote">Postage cost not included.</p><div class="row"><span class="price">$7.99</span><button class="buy" data-id="y1948">Click to buy</button></div></div></article>
 <article><img src="images/art4-wm.webp" alt="Spiral notebook with a figure in a keffiyeh holding the Palestinian flag"><div>
 <h3>Palestine Notebook</h3><p>A spiral-bound notebook for your own words, with the flag on its cover.</p>
-<div class="row"><span class="price">$17.99</span><button class="buy" data-id="notebook">Buy notebook</button></div></div></article>
+<div class="row"><span class="price">$17.99</span><button class="buy" data-id="notebook">Click to buy</button></div></div></article>
 </div>
 </main>
 <style>
@@ -87,15 +92,31 @@ footer h2{font-size:28px;margin-bottom:10px}
 // Optional: paste a checkout link (Gumroad, Ko-fi, Stripe Payment Link...) between the quotes to use it instead of WhatsApp.
 const LINKS={roots:"",key:"",calendar:"",y1948:"",notebook:""};
 const WA="94720848064";
-document.querySelectorAll('.buy').forEach(b=>{
-  const card=b.closest('article');
+document.querySelectorAll('article').forEach(card=>{
+  const b=card.querySelector('.buy'); if(!b) return;
+  const id=b.dataset.id;
   const title=card.querySelector('h3').textContent.trim();
-  const price=card.querySelector('.price').textContent.trim();
-  const msg="Hello, I would like to buy: "+title+" ("+price+"). Please share the payment and postage details.";
-  const url=LINKS[b.dataset.id]||("https://wa.me/"+WA+"?text="+encodeURIComponent(msg));
-  const a=document.createElement('a');a.className='buy';a.href=url;a.target='_blank';a.rel='noopener';
-  a.textContent='Click to buy';
-  b.replaceWith(a);
+  const priceEl=card.querySelector('.price');
+  const note=card.querySelector('.pnote');
+  const a=document.createElement('a');a.className='buy';a.target='_blank';a.rel='noopener';a.textContent='Click to buy';
+  let version='';
+  function link(){
+    const price=priceEl.textContent.trim();
+    const what=title+(version?' - '+version:'')+' ('+price+')';
+    let msg='Hello, I would like to buy: '+what+'.';
+    msg+=(version==='Print'||!version)?' Please share the payment and postage details.':' Please share the payment details.';
+    a.href=LINKS[id]||('https://wa.me/'+WA+'?text='+encodeURIComponent(msg));
+  }
+  card.querySelectorAll('.opt').forEach(o=>{
+    if(o.classList.contains('on')) version=o.dataset.v;
+    o.addEventListener('click',()=>{
+      card.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===o));
+      version=o.dataset.v; priceEl.textContent='$'+o.dataset.p;
+      if(note) note.classList.toggle('show',version==='Print');
+      link();
+    });
+  });
+  link(); b.replaceWith(a);
 });
 document.addEventListener('contextmenu',e=>{if(e.target.tagName==='IMG')e.preventDefault();});
 document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault();});
