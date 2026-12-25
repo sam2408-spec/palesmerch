@@ -84,15 +84,18 @@ article h3{font-size:23px}
 <h3>Under Falling Skies</h3><p>A child shields his head as the sky falls around him. A fear no child should have to know.</p>
 <span class="opts" role="group" aria-label="Choose a version"><button type="button" class="opt on" data-v="Digital" data-p="7.99">Digital $7.99</button><button type="button" class="opt" data-v="Print" data-p="15.99">Print $15.99</button></span><p class="pnote">Postage cost not included.</p>
 <div class="row"><span class="price">$7.99</span><button class="buy" data-id="skies">Click to buy</button></div></div></article>
-<article><img src="images/nb-all-wm.webp" alt="Spiral notebook with all three paintings, Rooted Heart, Keeper of the Key and Under Falling Skies, on its cover"><div>
-<h3>Palestine Notebook</h3><p>A spiral-bound notebook for your own words. Choose a cover with all three original paintings, or with one of them.</p>
-<span class="opts covers" role="group" aria-label="Choose a cover">
-<button type="button" class="opt on" data-v="Cover: All three paintings" data-img="images/nb-all-wm.webp" data-alt="Spiral notebook with all three paintings, Rooted Heart, Keeper of the Key and Under Falling Skies, on its cover">All three paintings</button>
-<button type="button" class="opt" data-v="Cover: Under Falling Skies" data-img="images/nb-skies-wm.webp" data-alt="Spiral notebook with the painting Under Falling Skies on its cover">Under Falling Skies</button>
-<button type="button" class="opt" data-v="Cover: Rooted Heart" data-img="images/nb-roots-wm.webp" data-alt="Spiral notebook with the painting Rooted Heart on its cover">Rooted Heart</button>
-<button type="button" class="opt" data-v="Cover: Keeper of the Key" data-img="images/nb-key-wm.webp" data-alt="Spiral notebook with the painting Keeper of the Key on its cover">Keeper of the Key</button></span>
+<article><img src="images/nb-skies-wm.webp" alt="Spiral notebook with the painting Under Falling Skies on its cover"><div>
+<h3>Palestine Notebook: Under Falling Skies</h3><p>A spiral-bound notebook for your own words, with the painting Under Falling Skies on its cover.</p>
 <p class="pnote show">Postage cost not included.</p>
-<div class="row"><span class="price">$17.99</span><button class="buy" data-id="notebook">Click to buy</button></div></div></article>
+<div class="row"><span class="price">$17.99</span><button class="buy" data-id="notebook-skies">Click to buy</button></div></div></article>
+<article><img src="images/nb-roots-wm.webp" alt="Spiral notebook with the painting Rooted Heart on its cover"><div>
+<h3>Palestine Notebook: Rooted Heart</h3><p>A spiral-bound notebook for your own words, with the painting Rooted Heart on its cover.</p>
+<p class="pnote show">Postage cost not included.</p>
+<div class="row"><span class="price">$17.99</span><button class="buy" data-id="notebook-roots">Click to buy</button></div></div></article>
+<article><img src="images/nb-key-wm.webp" alt="Spiral notebook with the painting Keeper of the Key on its cover"><div>
+<h3>Palestine Notebook: Keeper of the Key</h3><p>A spiral-bound notebook for your own words, with the painting Keeper of the Key on its cover.</p>
+<p class="pnote show">Postage cost not included.</p>
+<div class="row"><span class="price">$17.99</span><button class="buy" data-id="notebook-key">Click to buy</button></div></div></article>
 </div>
 </main>
 <style>
@@ -102,7 +105,7 @@ footer h2{font-size:28px;margin-bottom:10px}
 <footer><h2>Every contribution counts.</h2><p>Your purchase funds our self-funded work. Thank you for keeping us going.</p></footer>
 <script>
 // Optional: paste a checkout link (Gumroad, Ko-fi, Stripe Payment Link...) between the quotes to use it instead of WhatsApp.
-const LINKS={roots:"",key:"",calendar:"",y1948:"",skies:"",notebook:""};
+const LINKS={roots:"",key:"",calendar:"",y1948:"",skies:"","notebook-skies":"","notebook-roots":"","notebook-key":""};
 const WA="94720848064";
 document.querySelectorAll('article').forEach(card=>{
   const b=card.querySelector('.buy'); if(!b) return;
