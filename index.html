@@ -47,7 +47,7 @@ header a{display:inline-block;margin-top:26px;background:#f7f3ea;color:#1d1d1b;p
 #shop h2{font-size:32px;margin-bottom:28px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px}
 article{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 6px 24px #0000001a;display:flex;flex-direction:column}
-article img{width:100%;aspect-ratio:3/4;object-fit:contain;background:#eee8dc}
+article img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;width:100%;aspect-ratio:3/4;object-fit:contain;background:#eee8dc}
 article div{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
 article h3{font-size:23px}
 .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
@@ -95,6 +95,8 @@ document.querySelectorAll('.buy').forEach(b=>{
   a.textContent='Click to buy';
   b.replaceWith(a);
 });
+document.addEventListener('contextmenu',e=>{if(e.target.tagName==='IMG')e.preventDefault();});
+document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault();});
 </script>
 </body>
 </html>
