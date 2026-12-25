@@ -59,6 +59,8 @@ article h3{font-size:23px}
 .opts{display:flex;gap:8px}
 .opt{flex:1;border:2px solid #d9d2c2;background:#fff;color:var(--ink);border-radius:30px;padding:9px 8px;font:600 14px Inter,sans-serif;cursor:pointer}
 .opt.on{border-color:var(--green);background:var(--green);color:#fff}
+.opts.covers{flex-direction:column}
+.opts.covers .opt{border-radius:14px;text-align:left;padding:9px 14px}
 .pnote{font-size:14px;font-weight:600;color:var(--red);min-height:1.4em;visibility:hidden}
 .pnote.show{visibility:visible}
 </style>
@@ -82,8 +84,13 @@ article h3{font-size:23px}
 <h3>Under Falling Skies</h3><p>A child shields his head as the sky falls around him. A fear no child should have to know.</p>
 <span class="opts" role="group" aria-label="Choose a version"><button type="button" class="opt on" data-v="Digital" data-p="7.99">Digital $7.99</button><button type="button" class="opt" data-v="Print" data-p="15.99">Print $15.99</button></span><p class="pnote">Postage cost not included.</p>
 <div class="row"><span class="price">$7.99</span><button class="buy" data-id="skies">Click to buy</button></div></div></article>
-<article><img src="images/art4-wm.webp" alt="Spiral notebook with a figure in a keffiyeh holding the Palestinian flag"><div>
-<h3>Palestine Notebook</h3><p>A spiral-bound notebook for your own words, with the flag on its cover.</p>
+<article><img src="images/nb-skies-wm.webp" alt="Spiral notebook with the painting Under Falling Skies on its cover"><div>
+<h3>Palestine Notebook</h3><p>A spiral-bound notebook for your own words. Choose your cover from three original paintings.</p>
+<span class="opts covers" role="group" aria-label="Choose a cover">
+<button type="button" class="opt on" data-v="Cover: Under Falling Skies" data-img="images/nb-skies-wm.webp" data-alt="Spiral notebook with the painting Under Falling Skies on its cover">Under Falling Skies</button>
+<button type="button" class="opt" data-v="Cover: Rooted Heart" data-img="images/nb-roots-wm.webp" data-alt="Spiral notebook with the painting Rooted Heart on its cover">Rooted Heart</button>
+<button type="button" class="opt" data-v="Cover: Keeper of the Key" data-img="images/nb-key-wm.webp" data-alt="Spiral notebook with the painting Keeper of the Key on its cover">Keeper of the Key</button></span>
+<p class="pnote show">Postage cost not included.</p>
 <div class="row"><span class="price">$17.99</span><button class="buy" data-id="notebook">Click to buy</button></div></div></article>
 </div>
 </main>
@@ -108,15 +115,16 @@ document.querySelectorAll('article').forEach(card=>{
     const price=priceEl.textContent.trim();
     const what=title+(version?' - '+version:'')+' ('+price+')';
     let msg='Hello, I would like to buy: '+what+'.';
-    msg+=(version==='Print'||!version)?' Please share the payment and postage details.':' Please share the payment details.';
+    msg+=(version==='Digital')?' Please share the payment details.':' Please share the payment and postage details.';
     a.href=LINKS[id]||('https://wa.me/'+WA+'?text='+encodeURIComponent(msg));
   }
   card.querySelectorAll('.opt').forEach(o=>{
     if(o.classList.contains('on')) version=o.dataset.v;
     o.addEventListener('click',()=>{
       card.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===o));
-      version=o.dataset.v; priceEl.textContent='$'+o.dataset.p;
-      if(note) note.classList.toggle('show',version==='Print');
+      version=o.dataset.v; if(o.dataset.p) priceEl.textContent='$'+o.dataset.p;
+      if(o.dataset.img){const im=card.querySelector('img'); im.src=o.dataset.img; im.alt=o.dataset.alt||im.alt;}
+      if(note&&o.dataset.p) note.classList.toggle('show',version==='Print');
       link();
     });
   });
